@@ -16,7 +16,7 @@ const { variante = 'buchung' } = Astro.props;
   {variante === 'anker' ? (
     <a href="#hamburg" class="standort-karte">
       <figure class="photo-wrap standort-bild">
-        <img src={hamburg.bild} alt="Hamburg – Elbphilharmonie" loading="lazy" />
+        <img src={hamburg.bild} alt="Hamburg – Elbphilharmonie" width="1200" height="800" loading="lazy" />
       </figure>
       <div class="standort-inhalt">
         <h3>Hamburg</h3>
@@ -27,7 +27,7 @@ const { variante = 'buchung' } = Astro.props;
   ) : (
     <div class="standort-karte">
       <figure class="photo-wrap standort-bild">
-        <img src={hamburg.bild} alt="Hamburg – Elbphilharmonie" loading="lazy" />
+        <img src={hamburg.bild} alt="Hamburg – Elbphilharmonie" width="1200" height="800" loading="lazy" />
       </figure>
       <div class="standort-inhalt">
         <h3>Termin in Hamburg buchen</h3>
@@ -44,7 +44,7 @@ const { variante = 'buchung' } = Astro.props;
   {variante === 'anker' ? (
     <a href="#moelln" class="standort-karte">
       <figure class="photo-wrap standort-bild">
-        <img src={moelln.bild} alt="Mölln – See im Naturpark Lauenburgische Seen" loading="lazy" />
+        <img src={moelln.bild} alt="Mölln – See im Naturpark Lauenburgische Seen" width="1400" height="933" loading="lazy" />
       </figure>
       <div class="standort-inhalt">
         <h3>Mölln</h3>
@@ -55,7 +55,7 @@ const { variante = 'buchung' } = Astro.props;
   ) : (
     <div class="standort-karte">
       <figure class="photo-wrap standort-bild">
-        <img src={moelln.bild} alt="Mölln – See im Naturpark Lauenburgische Seen" loading="lazy" />
+        <img src={moelln.bild} alt="Mölln – See im Naturpark Lauenburgische Seen" width="1400" height="933" loading="lazy" />
       </figure>
       <div class="standort-inhalt">
         <h3>Termin in Mölln vereinbaren</h3>
