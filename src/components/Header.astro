@@ -1,11 +1,15 @@
 ---
 import fs from 'node:fs';
+import { moelln } from '../config';
 
-// Praxislogo: sobald public/images/praxis-logo.png (oder .svg) vorliegt,
-// erscheint es automatisch oben links statt des Text-Logos.
-const logoDatei = ['public/images/praxis-logo.svg', 'public/images/praxis-logo.png'].find((p) =>
-  fs.existsSync(p)
-);
+// Praxislogo: sobald eine der Dateien vorliegt, erscheint es automatisch oben links statt des
+// Text-Logos. Das Logo ist 46 px groß; praxis-logo-klein.webp (96 px) spart gegenüber dem
+// 512-px-PNG rund 110 KB auf jeder Seite.
+const logoDatei = [
+  'public/images/praxis-logo.svg',
+  'public/images/praxis-logo-klein.webp',
+  'public/images/praxis-logo.png',
+].find((p) => fs.existsSync(p));
 const logoUrl = logoDatei ? logoDatei.replace('public', '') : null;
 
 const nav = [
@@ -18,12 +22,19 @@ const nav = [
 ];
 
 const current = Astro.url.pathname;
+
+// Mölln hat keine Online-Buchung. Auf den Mölln-Seiten führt die feste Leiste deshalb direkt
+// zum Anruf statt über die Standortwahl der Terminbuchung.
+const moellnSeiten = [moelln.seite, '/wissen/osteopathie-moelln-umland/'];
+const leiste = moellnSeiten.includes(current)
+  ? { href: moelln.telefonLink, text: 'Jetzt anrufen' }
+  : { href: '/terminbuchung/', text: 'Termin buchen' };
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="/" class="logo">
-      {logoUrl && <img src={logoUrl} class="logo-mark" alt="" width="512" height="512" />}
+      {logoUrl && <img src={logoUrl} class="logo-mark" alt="" width="96" height="96" />}
       <span class="logo-text">Till Schneider<span class="logo-sub">Osteopathie</span></span>
     </a>
 
@@ -55,7 +66,7 @@ const current = Astro.url.pathname;
 </header>
 
 <!-- Mobiler Sticky-CTA am unteren Bildschirmrand -->
-<a href="/terminbuchung/" class="btn btn--primary sticky-cta">Termin buchen</a>
+<a href={leiste.href} class="btn btn--primary sticky-cta">{leiste.text}</a>
 
 <script>
   const burger = document.getElementById('burger');

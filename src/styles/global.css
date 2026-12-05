@@ -67,6 +67,9 @@ a {
 
 img {
   max-width: 100%;
+  /* Bilder tragen width/height-Attribute (reservieren Platz beim Laden); ohne auto würde die
+     Attributhöhe das Bild verzerren, sobald es schmaler als seine Originalbreite dargestellt wird. */
+  height: auto;
   display: block;
 }
 

@@ -1,0 +1,21 @@
+---
+// Inhalt der 404-Seite: kurze Erklärung und die Wege, die Besucher:innen am häufigsten suchen.
+import { hamburg, moelln } from '../config';
+---
+
+<section class="section">
+  <div class="wrap content-center">
+    <span class="eyebrow">Fehler 404</span>
+    <h1>Diese Seite gibt es nicht.</h1>
+    <p class="lead mt-2">
+      Vielleicht ist der Link veraltet oder es hat sich ein Tippfehler eingeschlichen. Hier
+      geht es weiter:
+    </p>
+    <ul>
+      <li><a href="/">Zur Startseite</a></li>
+      <li><a href="/terminbuchung/">Termin buchen</a></li>
+      <li><a href={hamburg.seite}>Osteopathie in Hamburg</a></li>
+      <li><a href={moelln.seite}>Osteopathie in Mölln</a></li>
+    </ul>
+  </div>
+</section>
