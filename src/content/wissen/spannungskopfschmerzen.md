@@ -1,6 +1,7 @@
 ---
 title: 'Spannungskopfschmerzen: Ursachen, Auslöser und wann Osteopathie unterstützen kann'
-description: 'Unterschied zwischen Kopfschmerzarten, typische Auslöser von Spannungskopfschmerzen, der Zusammenhang mit Nacken und Kiefer und klare Red Flags, bei denen ärztliche Abklärung Vorrang hat.'
+seoTitle: 'Spannungskopfschmerzen: Ursachen, Auslöser, Osteopathie'
+description: 'Kopfschmerzarten im Vergleich, typische Auslöser von Spannungskopfschmerzen, der Zusammenhang mit Nacken und Kiefer und Warnzeichen für den Arztbesuch.'
 pubDate: 2026-05-15
 lesedauer: '6 Min.'
 kategorie: 'Kopfschmerzen'

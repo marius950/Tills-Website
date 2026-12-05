@@ -1,6 +1,7 @@
 ---
 title: 'Nackenschmerzen und Verspannungen: Warum der Nacken oft nicht das eigentliche Problem ist'
-description: 'Zusammenhänge zwischen Nacken, Brustwirbelsäule, Kiefer und Haltungsgewohnheiten, verständlich erklärt. Plus einfache Alltagsimpulse und eine realistische Einschätzung, was manuelle Behandlung leisten kann.'
+seoTitle: 'Nackenschmerzen und Verspannungen: Woher sie kommen'
+description: 'Wie Nacken, Brustwirbelsäule, Kiefer und Haltung zusammenhängen. Dazu Alltagsimpulse und eine realistische Einschätzung, was manuelle Behandlung leistet.'
 pubDate: 2026-06-15
 lesedauer: '6 Min.'
 kategorie: 'Nackenschmerzen'

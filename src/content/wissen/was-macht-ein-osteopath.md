@@ -1,6 +1,7 @@
 ---
 title: 'Was macht ein Osteopath eigentlich? Ablauf, Techniken und Grenzen verständlich erklärt'
-description: 'Ein ehrlicher Blick hinter die Kulissen: Wie eine osteopathische Untersuchung abläuft, mit welchen Techniken gearbeitet wird, was Osteopathie leisten kann und was nicht.'
+seoTitle: 'Was macht ein Osteopath? Ablauf, Techniken, Grenzen'
+description: 'Ein ehrlicher Blick hinter die Kulissen: wie eine osteopathische Untersuchung abläuft, welche Techniken es gibt, was Osteopathie leisten kann und was nicht.'
 pubDate: 2026-03-15
 lesedauer: '8 Min.'
 kategorie: 'Osteopathie erklärt'

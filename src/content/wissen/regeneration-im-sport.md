@@ -1,6 +1,7 @@
 ---
 title: 'Regeneration im Sport: Was der Körper nach Belastung wirklich braucht'
-description: 'Erkenntnisse aus fünf Jahren Arbeit im Nachwuchsleistungszentrum: Wie Regeneration funktioniert, welche Rolle manuelle Behandlung spielen kann und welche Mythen sich hartnäckig halten.'
+seoTitle: 'Regeneration im Sport: Was der Körper wirklich braucht'
+description: 'Aus fünf Jahren Arbeit im Nachwuchsleistungszentrum: wie Regeneration funktioniert, was manuelle Behandlung beitragen kann und welche Mythen sich halten.'
 pubDate: 2026-04-01
 lesedauer: '7 Min.'
 kategorie: 'Sport & Regeneration'

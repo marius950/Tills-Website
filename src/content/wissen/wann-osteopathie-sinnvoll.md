@@ -1,6 +1,7 @@
 ---
 title: 'Osteopathie: Wann sie sinnvoll sein kann und wann du besser zuerst zum Arzt gehst'
-description: 'Entscheidungshilfe für Unentschlossene: typische Beschwerdebilder, bei denen Osteopathie unterstützend eingesetzt werden kann, klare Grenzen und Red Flags, ohne Werbesprache.'
+seoTitle: 'Wann ist Osteopathie sinnvoll – und wann erst zum Arzt?'
+description: 'Entscheidungshilfe: Beschwerdebilder, bei denen Osteopathie unterstützend eingesetzt werden kann, klare Grenzen und Warnzeichen. Ohne Werbesprache.'
 pubDate: 2026-03-01
 lesedauer: '6 Min.'
 kategorie: 'Entscheidungshilfe'

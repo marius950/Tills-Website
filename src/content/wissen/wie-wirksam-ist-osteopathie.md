@@ -1,6 +1,7 @@
 ---
 title: 'Wie wirksam ist Osteopathie? Ein ehrlicher Blick auf die Studienlage'
-description: 'Was sagt die Forschung zur Osteopathie, differenziert nach Anwendungsbereichen? Ein transparenter Artikel über Evidenz, Grenzen und den Anspruch, evidenzbewusst zu behandeln.'
+seoTitle: 'Wie wirksam ist Osteopathie? Die Studienlage im Überblick'
+description: 'Was sagt die Forschung zur Osteopathie, je nach Anwendungsbereich? Ein transparenter Artikel über Evidenz, Grenzen und evidenzbewusstes Behandeln.'
 pubDate: 2026-02-15
 lesedauer: '8 Min.'
 kategorie: 'Evidenz'

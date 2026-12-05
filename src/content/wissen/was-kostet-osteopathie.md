@@ -1,6 +1,7 @@
 ---
 title: 'Was kostet Osteopathie? Preise, Erstattung und Krankenkassen-Zuschüsse ehrlich erklärt'
-description: 'Was eine osteopathische Behandlung kostet, warum sie privat abgerechnet wird, wie Zuschüsse gesetzlicher Kassen und Erstattungen privater Versicherungen funktionieren und mit welchen Gesamtkosten du realistisch rechnen solltest.'
+seoTitle: 'Was kostet Osteopathie? Preise und Kassen-Zuschüsse'
+description: 'Was eine osteopathische Behandlung kostet, warum sie privat abgerechnet wird und wie Kassen-Zuschüsse und Erstattungen privater Versicherungen funktionieren.'
 pubDate: 2026-08-03
 lesedauer: '7 Min.'
 kategorie: 'Kosten'

@@ -1,6 +1,7 @@
 ---
 title: 'Verspannt aufwachen? Wie Schlaf, Anspannung und Beschwerden zusammenhängen'
-description: 'Warum schlechter Schlaf und körperliche Anspannung sich gegenseitig verstärken können, welche Rolle Schlafposition und Abendroutinen spielen und realistische Ansatzpunkte für besseren Schlaf.'
+seoTitle: 'Verspannt aufwachen? Schlaf, Anspannung und Beschwerden'
+description: 'Wie schlechter Schlaf und körperliche Anspannung sich gegenseitig verstärken können, was Schlafposition und Abendroutine ausmachen und wo du ansetzen kannst.'
 pubDate: 2026-04-15
 lesedauer: '6 Min.'
 kategorie: 'Schlaf'

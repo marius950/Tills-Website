@@ -1,0 +1,30 @@
+---
+import { praxis } from '../config';
+
+interface Props {
+  // Datum der letzten fachlichen Prüfung; ohne Angabe erscheint die Zeile nicht.
+  geprueft?: Date;
+}
+
+const { geprueft } = Astro.props;
+// timeZone UTC: Frontmatter-Daten sind Mitternacht UTC und würden sonst je nach Rechner verrutschen.
+const datumFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<p class="artikel-autor">
+  Von <a href="/ueber-mich/">{praxis.inhaber}</a>, Osteopath, Physiotherapeut und Heilpraktiker
+  {geprueft && (
+    <span>
+      · Zuletzt geprüft am
+      <time datetime={geprueft.toISOString().slice(0, 10)}>{datumFormat.format(geprueft)}</time>
+    </span>
+  )}
+</p>
+
+<style>
+  .artikel-autor {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+</style>
