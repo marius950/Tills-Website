@@ -7,6 +7,7 @@ import Consent from '../components/Consent.astro';
 import LpHeader from '../components/LpHeader.astro';
 import LpFooter from '../components/LpFooter.astro';
 import { praxis, hamburg, moelln, mapsLink, schemaZeit } from '../config';
+import { breadcrumbSchema, websiteSchema, type Krume } from '../scripts/seiten-schema';
 
 interface Props {
   title: string;
@@ -14,9 +15,23 @@ interface Props {
   // Landingpages für Anzeigen: nicht indexieren und ohne Navigation (schlanker Kopf/Fuß)
   noindex?: boolean;
   schlank?: boolean;
+  // Name der Seite im Brotkrumen-Markup; ohne Angabe (Startseite, Landingpage) entfällt es.
+  krume?: string;
+  // Übergeordnete Seiten zwischen Startseite und dieser Seite, z. B. „Wissen" bei Artikeln.
+  krumeEltern?: Krume[];
+  // Zusätzliche Knoten für das JSON-LD-@graph, z. B. der Artikel-Knoten.
+  schemaExtras?: object[];
 }
 
-const { title, description, noindex = false, schlank = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  schlank = false,
+  krume,
+  krumeEltern = [],
+  schemaExtras = [],
+} = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -30,7 +45,7 @@ const standortSchema = (s: typeof hamburg | typeof moelln, id: string, extras = 
   name: `${praxis.name} – ${s.name}`,
   founder: { '@id': `${siteUrl}/#till-schneider` },
   url: new URL(s.seite, Astro.site).toString(),
-  email: praxis.email,
+  email: 'email' in s ? s.email : praxis.email,
   telephone: s.telefon,
   priceRange: praxis.preis,
   medicalSpecialty: 'Osteopathic',
@@ -88,7 +103,13 @@ const schema = {
         'Craniomandibuläre Dysfunktion',
       ],
       worksFor: [{ '@id': `${siteUrl}/#hamburg` }, { '@id': `${siteUrl}/#moelln` }],
+      sameAs: [praxis.doctolib],
     },
+    websiteSchema(siteUrl, praxis.name),
+    ...(krume
+      ? [breadcrumbSchema(siteUrl, [...krumeEltern, { name: krume, pfad: Astro.url.pathname }])]
+      : []),
+    ...schemaExtras,
   ],
 };
 ---

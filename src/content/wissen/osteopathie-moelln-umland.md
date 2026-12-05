@@ -1,6 +1,7 @@
 ---
 title: 'Osteopathie im Kreis Herzogtum Lauenburg: Wann sich die Anfahrt lohnt und wann nicht'
-description: 'Osteopathie in Mölln für Patient:innen aus Ratzeburg, Schwarzenbek, Lauenburg und Büchen: echte Fahrzeiten, Terminlogistik und eine ehrliche Einordnung, wann eine Praxis vor Ort die bessere Wahl ist.'
+seoTitle: 'Osteopathie im Kreis Herzogtum Lauenburg | Praxis in Mölln'
+description: 'Osteopathie in Mölln für Patient:innen aus Ratzeburg, Schwarzenbek, Lauenburg und Büchen: Fahrzeiten, Termine und wann eine Praxis vor Ort die bessere Wahl ist.'
 pubDate: 2026-08-03
 lesedauer: '6 Min.'
 kategorie: 'Mölln & Umland'

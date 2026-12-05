@@ -1,6 +1,7 @@
 ---
 title: 'Kieferschmerzen und Zähneknirschen (CMD): Was hinter Kieferbeschwerden stecken kann'
-description: 'Craniomandibuläre Dysfunktion verständlich erklärt: Symptome, Zusammenhang mit Stress und Nackenverspannungen, Zusammenarbeit mit der Zahnmedizin und wie manuelle Behandlung ergänzend eingesetzt werden kann.'
+seoTitle: 'Kieferschmerzen & Zähneknirschen (CMD): mögliche Ursachen'
+description: 'Craniomandibuläre Dysfunktion (CMD) verständlich erklärt: Symptome, Zusammenhang mit Stress und Nacken und wie manuelle Behandlung ergänzen kann.'
 pubDate: 2026-05-01
 lesedauer: '6 Min.'
 kategorie: 'Kiefer & CMD'

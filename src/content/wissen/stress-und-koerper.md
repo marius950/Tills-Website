@@ -1,6 +1,7 @@
 ---
 title: 'Wie Stress sich im Körper bemerkbar macht und was dagegen helfen kann'
-description: 'Die körperliche Seite von Dauerstress: erhöhte Muskelspannung, flache Atmung, Beschwerden ohne Befund. Sachliche Erklärung der Mechanismen und Möglichkeiten, von Selbstfürsorge bis manueller Behandlung.'
+seoTitle: 'Stress im Körper: Anzeichen und was helfen kann'
+description: 'Die körperliche Seite von Dauerstress: erhöhte Muskelspannung, flache Atmung, Beschwerden ohne Befund. Mechanismen und Möglichkeiten sachlich erklärt.'
 pubDate: 2026-06-01
 lesedauer: '7 Min.'
 kategorie: 'Stress'
