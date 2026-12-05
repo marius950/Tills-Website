@@ -1,10 +1,17 @@
-// Kuratierte Google-Bewertungen für die Website. Manuell gepflegt, keine API, kein Drittscript.
-// Quelle: Google-Unternehmensprofil „Osteopathie Till Schneider" (Hamburg). Schnitt und Anzahl
-// regelmäßig mit dem Profil abgleichen und `stand` aktualisieren. Sobald das Mölln-Profil
-// Bewertungen hat: Anzahl addieren und den Schnitt gewichtet mitteln (ein gemeinsamer Wert).
+// Google-Bewertungen für die Website, ohne Drittscript auf der Seite.
+// Quelle: Google-Unternehmensprofil „Osteopathie Till Schneider" (Hamburg).
 //
-// Zitate: wörtliche Auszüge, Auslassungen mit „…" gekennzeichnet, nur Vorname + Initiale.
-// Keine Aussagen über Heilerfolge zitieren (Heilmittelwerbegesetz), nur Erfahrung und Umgang.
+// Schnitt, Anzahl und Stand stehen in bewertungen-stand.json. Die Datei nicht von Hand pflegen:
+// .github/workflows/bewertungen.yml gleicht sie wöchentlich mit Google ab und öffnet bei neuen
+// Zahlen einen PR.
+// Sobald das Mölln-Profil Bewertungen hat, muss die Automatik beide Profile zusammenrechnen
+// (Anzahl addieren, Schnitt gewichtet mitteln), bisher liest sie nur Hamburg.
+//
+// Zitate: von Hand ausgewählt. Wörtliche Auszüge, Auslassungen mit „…" gekennzeichnet, nur
+// Vorname + Initiale. Keine Aussagen über Heilerfolge zitieren (Heilmittelwerbegesetz), nur
+// Erfahrung und Umgang.
+
+import bewertungsStand from './bewertungen-stand.json';
 
 export interface Bewertung {
   name: string;
@@ -13,11 +20,11 @@ export interface Bewertung {
 }
 
 export const googleBewertungen = {
-  schnitt: 5.0,
-  anzahl: 19,
-  stand: '29. Oktober 2026',
-  profilUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJmz27rjOPsUcR9zcvDpr40rM',
-  bewertenUrl: 'https://search.google.com/local/writereview?placeid=ChIJmz27rjOPsUcR9zcvDpr40rM',
+  schnitt: bewertungsStand.schnitt,
+  anzahl: bewertungsStand.anzahl,
+  stand: bewertungsStand.stand,
+  profilUrl: `https://www.google.com/maps/place/?q=place_id:${bewertungsStand.placeId}`,
+  bewertenUrl: `https://search.google.com/local/writereview?placeid=${bewertungsStand.placeId}`,
   zitate: [
     {
       name: 'A. T.',

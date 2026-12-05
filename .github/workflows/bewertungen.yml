@@ -1,0 +1,80 @@
+name: Google-Bewertungen
+
+on:
+  schedule:
+    # Montags 05:00 UTC, in Hamburg also 06:00 Uhr (Winter) bzw. 07:00 Uhr (Sommer)
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/bewertungen.yml'
+      - 'scripts/bewertungen-aktualisieren.ts'
+      - 'src/lib/bewertungen-stand.ts'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bewertungen-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 24
+
+jobs:
+  pruefen:
+    name: Abruf testen, ohne etwas zu ändern
+    # PRs aus Forks bekommen kein Secret, der Abruf würde dort nur fehlschlagen.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: node scripts/bewertungen-aktualisieren.ts --dry-run
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+
+  aktualisieren:
+    name: Stand abrufen und PR öffnen
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PR_BRANCH: automatik/bewertungen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - id: abruf
+        run: node scripts/bewertungen-aktualisieren.ts
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      - name: PR öffnen oder den offenen PR aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Titel und Text kommen über die Umgebung, nicht per Einsetzung ins Skript.
+          PR_TITEL: ${{ steps.abruf.outputs.titel }}
+          PR_TEXT: ${{ steps.abruf.outputs.text }}
+        run: |
+          # Das Skript schreibt die Datei nur, wenn sich Schnitt oder Anzahl geändert haben.
+          if git diff --quiet; then
+            echo "Keine neuen Zahlen, kein PR nötig."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$PR_BRANCH"
+          git commit --all --message "$PR_TITEL"
+          # Der Branch wird bei jeder Änderung neu von main gebaut, ein alter Stand darf überschrieben werden.
+          git push --force origin "$PR_BRANCH"
+          offener_pr="$(gh pr list --head "$PR_BRANCH" --state open --json number --jq '.[0].number')"
+          if [ -n "$offener_pr" ]; then
+            gh pr edit "$offener_pr" --title "$PR_TITEL" --body "$PR_TEXT"
+          else
+            gh pr create --base main --head "$PR_BRANCH" --title "$PR_TITEL" --body "$PR_TEXT"
+          fi
